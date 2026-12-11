@@ -1,0 +1,7 @@
+# Fins de ligne normalisées en LF dans le dépôt (Windows, Linux, GitHub Actions)
+* text=auto eol=lf
+
+# Fichiers binaires : Git ne doit jamais tenter de les modifier
+*.db binary
+*.xlsx binary
+*.lock -text
