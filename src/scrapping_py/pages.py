@@ -7,18 +7,6 @@ from scrapping_py.config import ROOT
 
 DOCS = ROOT / "docs"
 
-STYLE = """
-body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
-nav a { margin-right: .5rem; }
-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-th, td { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; vertical-align: top; }
-th { background: #f4f4f4; position: sticky; top: 0; }
-tr.nouvelle { background: #fff3b0; font-weight: 600; }
-.badge { background: #e0a800; color: #fff; border-radius: 4px; padding: 0 .4rem; font-size: .8rem; }
-input { padding: .4rem; width: 320px; max-width: 100%; margin-bottom: 1rem; }
-.maj { color: #777; font-size: .85rem; margin-top: 2rem; }
-"""
-
 FILTRE_JS = """
 const champ = document.getElementById('filtre');
 champ.addEventListener('input', () => {
@@ -48,13 +36,24 @@ def _page(titre: str, corps: str, script: str = "") -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_echap(titre)}</title>
-<style>{STYLE}</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html">Offres</a> | <a href="entreprises.html">Entreprises</a></nav>
-<h1>{_echap(titre)}</h1>
-{corps}
-<p class="maj">Mis à jour le {date.today().isoformat()}</p>
+<div class="container">
+  <div class="header">
+    <h1>{_echap(titre)}</h1>
+    <p>Carrières VIE - Suivi des offres d'entreprises</p>
+  </div>
+  <nav>
+    <a href="index.html">Offres</a> | <a href="entreprises.html">Entreprises</a>
+  </nav>
+  <div class="card">
+    {corps}
+  </div>
+  <div class="footer">
+    <p class="maj">Mis à jour le {date.today().isoformat()}</p>
+  </div>
+</div>
 <script>{script}</script>
 </body>
 </html>
