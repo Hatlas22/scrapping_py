@@ -1,4 +1,3 @@
-import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +16,6 @@ class Settings:
     user_agent: str = "Mozilla/5.0 (scraper personnel)"
     output_dir: Path = ROOT / "data" / "output"
     output_file: str = "entreprises_carrieres.xlsx"
-    x_api_key: str = os.getenv("X_API_KEY")
 
 
 FILTRES = {
