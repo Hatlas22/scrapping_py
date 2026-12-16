@@ -5,7 +5,9 @@ from bs4 import BeautifulSoup
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (scraper personnel)"}
 MOTS_CLES = ["career", "carriere", "carrière", "recrut", "emploi", "job", "join us", "rejoignez"]
-CHEMINS_TESTES = ["/careers", "/carrieres", "/carrières", "/jobs", "/emploi", "/recrutement", "/en/careers"]
+CHEMINS_TESTES = [
+    "/careers", "/carrieres", "/carrières", "/jobs", "/emploi", "/recrutement", "/en/careers"
+]
 IMAGES = (".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp")
 
 _cache: dict[str, str | None] = {}

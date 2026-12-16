@@ -10,12 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     api_url: str = "https://api-mon-vie-via.businessfrance.fr/api/Offers/search"
     site_url: str = "https://mon-vie-via.businessfrance.fr"
-    page_size: int = 6
+    page_size: int = 50
     pause_secondes: float = 1.5
     timeout: int = 30
     user_agent: str = "Mozilla/5.0 (scraper personnel)"
-    output_dir: Path = ROOT / "data" / "output"
-    output_file: str = "entreprises_carrieres.xlsx"
+    output_dir: Path = ROOT / "data" / "outputs"
 
 
 FILTRES = {

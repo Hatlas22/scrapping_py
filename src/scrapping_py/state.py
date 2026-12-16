@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 
 from scrapping_py.config import ROOT
+from scrapping_py.offers import extraire_description
 
 DB_PATH = ROOT / "data" / "state.db"
 
@@ -14,7 +15,8 @@ CREATE TABLE IF NOT EXISTS offres (
     pays TEXT,
     reference TEXT,
     url TEXT,
-    premiere_vue TEXT NOT NULL
+    premiere_vue TEXT NOT NULL,
+    description TEXT
 );
 CREATE TABLE IF NOT EXISTS entreprises (
     nom TEXT PRIMARY KEY,
@@ -24,11 +26,20 @@ CREATE TABLE IF NOT EXISTS entreprises (
 """
 
 
+def _migrer(conn: sqlite3.Connection) -> None:
+    """Ajoute les colonnes manquantes aux tables déjà existantes (idempotent)."""
+    colonnes = {ligne[1] for ligne in conn.execute("PRAGMA table_info(offres)")}
+    if "description" not in colonnes:
+        conn.execute("ALTER TABLE offres ADD COLUMN description TEXT")
+        conn.commit()
+
+
 def ouvrir(chemin: Path = DB_PATH) -> sqlite3.Connection:
     chemin.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(chemin)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrer(conn)
     return conn
 
 
@@ -43,8 +54,8 @@ def enregistrer_offres(conn: sqlite3.Connection, offres: list[dict]) -> list[dic
     aujourdhui = date.today().isoformat()
     conn.executemany(
         "INSERT OR IGNORE INTO offres "
-        "(id, entreprise, titre, pays, reference, url, premiere_vue) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        "(id, entreprise, titre, pays, reference, url, premiere_vue, description) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
             (
                 o["id"],
@@ -54,6 +65,7 @@ def enregistrer_offres(conn: sqlite3.Connection, offres: list[dict]) -> list[dic
                 o["reference"],
                 o.get("contactURL") or None,
                 aujourdhui,
+                extraire_description(o),
             )
             for o in nouvelles
         ],

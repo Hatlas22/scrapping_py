@@ -1,256 +1,342 @@
+/* ===== Thèmes : variables CSS ============================================
+   Le thème suit la préférence système, sauf choix manuel mémorisé
+   (attribut data-theme posé par le bouton d'en-tête). */
+
 :root {
-  --primary-color: #2563eb;
-  --secondary-color: #1e40af;
-  --accent-color: #f59e0b;
-  --light-color: #f8fafc;
-  --dark-color: #0f172a;
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
-  --danger-color: #ef4444;
-  --border-color: #e2e8f0;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --transition: all 0.3s ease;
+  color-scheme: light;
+  --fond: #eef2f7;
+  --surface: #ffffff;
+  --surface-alt: #f4f7fb;
+  --texte: #0f172a;
+  --texte-doux: #5c6b80;
+  --bordure: #dde5ef;
+  --accent: #2563eb;
+  --accent-doux: #dbeafe;
+  --survol: #f1f5fb;
+  --nouveau-fond: #fdf3d7;
+  --nouveau-survol: #fbe9b8;
+  --nouveau-bordure: #e7a400;
+  --badge-texte: #431407;
+  --ombre: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    color-scheme: dark;
+    --fond: #0b1120;
+    --surface: #16203a;
+    --surface-alt: #1d2a47;
+    --texte: #e5eaf3;
+    --texte-doux: #97a3b6;
+    --bordure: #2c3a58;
+    --accent: #6ba4f9;
+    --accent-doux: #1c3252;
+    --survol: #202e4d;
+    --nouveau-fond: #33290e;
+    --nouveau-survol: #443711;
+    --nouveau-bordure: #f2b41a;
+    --badge-texte: #2d1a02;
+    --ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --fond: #0b1120;
+  --surface: #16203a;
+  --surface-alt: #1d2a47;
+  --texte: #e5eaf3;
+  --texte-doux: #97a3b6;
+  --bordure: #2c3a58;
+  --accent: #6ba4f9;
+  --accent-doux: #1c3252;
+  --survol: #202e4d;
+  --nouveau-fond: #33290e;
+  --nouveau-survol: #443711;
+  --nouveau-bordure: #f2b41a;
+  --badge-texte: #2d1a02;
+  --ombre: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Base ============================================================== */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
-  padding: 0;
-  color: #333;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  line-height: 1.6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .carte,
+  .entete,
+  input,
+  #bascule-theme,
+  th,
+  td,
+  tbody tr {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1150px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.75rem 1.25rem 2.5rem;
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 2rem;
-  padding: 2rem 0;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  color: white;
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  animation: fadeIn 0.5s ease-out;
+a {
+  color: var(--accent);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.header h1 {
+/* ===== En-tête ============================================================ */
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.entete h1 {
   margin: 0;
-  font-size: 2.5rem;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+  letter-spacing: -0.01em;
 }
 
-.header p {
-  font-size: 1.2rem;
-  opacity: 0.9;
-  margin: 0.5rem 0 0;
+.sous-titre {
+  margin: 0.25rem 0 0;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
 }
 
-nav {
-  text-align: center;
-  margin-bottom: 2rem;
+#bascule-theme {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-nav a {
-  display: inline-block;
-  margin: 0 1rem;
-  padding: 0.75rem 1.5rem;
-  background: white;
-  color: var(--primary-color);
-  text-decoration: none;
-  border-radius: 50px;
+#bascule-theme:hover {
+  background: var(--accent-doux);
+  border-color: var(--accent);
+}
+
+/* ===== Navigation ========================================================= */
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.onglets a {
+  padding: 0.4rem 1.05rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-  border: 2px solid transparent;
+  text-decoration: none;
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
 }
 
-nav a:hover {
-  background: var(--primary-color);
-  color: white;
-  transform: translateY(-2px);
-  border-color: var(--primary-color);
+.onglets a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-doux);
 }
 
-.card {
-  background: white;
+/* ===== Carte principale ==================================================== */
+
+.carte {
+  padding: 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  box-shadow: var(--ombre);
+}
+
+#filtre {
+  width: 100%;
+  max-width: 430px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 9px;
+}
+
+#filtre::placeholder {
+  color: var(--texte-doux);
+}
+
+#filtre:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-doux);
+}
+
+.resume {
+  margin: 0 0 1rem;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+/* ===== Tableau ============================================================= */
+
+.tableau-defilement {
+  max-height: 72vh;
+  overflow: auto;
+  border: 1px solid var(--bordure);
   border-radius: 10px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: var(--shadow);
-  animation: slideIn 0.5s ease-out;
-}
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.card h2 {
-  color: var(--dark-color);
-  border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 0.5rem;
-  margin-top: 0;
 }
 
 table {
-  border-collapse: collapse;
   width: 100%;
-  font-size: 1rem;
-  margin: 1.5rem 0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-th, td {
-  border-bottom: 1px solid var(--border-color);
-  padding: 1rem;
-  text-align: left;
-  vertical-align: top;
+  font-size: 0.92rem;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 th {
-  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
   position: sticky;
   top: 0;
-  font-weight: 600;
-  color: var(--dark-color);
-  z-index: 10;
+  z-index: 2;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  color: var(--texte-doux);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--bordure);
 }
 
-tr:nth-child(even) {
-  background-color: #f8fafc;
+td {
+  padding: 0.6rem 0.8rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bordure);
 }
 
-tr:hover {
-  background-color: #f1f5f9;
-  transform: scale(1.005);
-  transition: var(--transition);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
+tbody tr:hover {
+  background: var(--survol);
+}
+
+/* Lignes fraîchement détectées */
 tr.nouvelle {
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border-left: 4px solid var(--warning-color);
-  font-weight: 600;
+  background: var(--nouveau-fond);
+  box-shadow: inset 3px 0 0 var(--nouveau-bordure);
+}
+
+tr.nouvelle:hover {
+  background: var(--nouveau-survol);
 }
 
 .badge {
-  background: var(--warning-color);
-  color: white;
-  border-radius: 20px;
-  padding: 0.3rem 0.8rem;
-  font-size: 0.8rem;
-  font-weight: 600;
   display: inline-block;
-  margin-left: 0.5rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--badge-texte);
+  background: var(--nouveau-bordure);
+  border-radius: 999px;
+  vertical-align: middle;
 }
 
-input {
-  padding: 0.75rem;
-  width: 100%;
-  max-width: 400px;
-  margin-bottom: 1.5rem;
-  border: 2px solid var(--border-color);
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: var(--transition);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+/* Description : une seule ligne, écourtée ; le texte complet est en info-bulle */
+td.description {
+  max-width: 34ch;
+  min-width: 14ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
 }
 
-input:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+td.liens {
+  white-space: nowrap;
+}
+
+td.liens a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+td.liens a:hover {
+  text-decoration: underline;
+}
+
+td.liens a + a {
+  margin-left: 0.85rem;
+}
+
+/* ===== Pied de page ======================================================== */
+
+.pied {
+  margin-top: 1.5rem;
+  text-align: center;
 }
 
 .maj {
-  color: #64748b;
-  font-size: 0.9rem;
-  margin-top: 2rem;
-  text-align: center;
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
 }
 
-.footer {
-  text-align: center;
-  margin-top: 2rem;
-  padding: 1rem;
-  color: #64748b;
-  font-size: 0.9rem;
-}
+/* ===== Mobile =============================================================== */
 
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary-color);
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: var(--transition);
-  border: none;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-}
-
-.btn:hover {
-  background: var(--secondary-color);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
+@media (max-width: 680px) {
   .container {
-    padding: 1rem;
+    padding: 1rem 0.75rem 1.75rem;
   }
-  
-  .header h1 {
-    font-size: 2rem;
-  }
-  
-  .header p {
-    font-size: 1rem;
-  }
-  
-  nav a {
-    display: block;
-    margin: 0.5rem;
-    padding: 0.75rem;
-  }
-  
-  .card {
-    padding: 1.5rem;
-  }
-  
-  th, td {
-    padding: 0.5rem;
-    font-size: 0.9rem;
-  }
-  
-  input {
-    max-width: 100%;
-  }
-}
 
-/* Animation for new offers */
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-  100% { transform: scale(1); }
-}
+  .carte {
+    padding: 0.9rem;
+  }
 
-tr.nouvelle {
-  animation: pulse 2s infinite;
+  th,
+  td {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.84rem;
+  }
+
+  /* La référence reste visible sur l'offre elle-même : on gagne de la place */
+  th:nth-child(5),
+  td:nth-child(5) {
+    display: none;
+  }
+
+  td.description {
+    max-width: 18ch;
+  }
 }
