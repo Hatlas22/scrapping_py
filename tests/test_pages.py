@@ -75,11 +75,15 @@ class TestTronquer:
 
 class TestCelluleDescription:
     def test_absente_affiche_un_tiret(self):
-        assert pages._cellule_description(None) == "<td>—</td>"
-        assert pages._cellule_description("") == "<td>—</td>"
+        for valeur in (None, ""):
+            cellule = pages._cellule_description(valeur)
+            assert cellule.endswith(">—</td>")
+            assert "data-libelle" in cellule
 
     def test_courte_sans_info_bulle(self):
-        assert pages._cellule_description("Courte") == "<td>Courte</td>"
+        cellule = pages._cellule_description("Courte")
+        assert ">Courte</td>" in cellule
+        assert "title=" not in cellule
 
     def test_longue_tronquee_texte_complet_en_info_bulle(self):
         description = "mot " * 100
@@ -131,7 +135,7 @@ class TestPageOffres:
         avec = pages._page_offres([ligne_offre(1, description="Une belle mission")], AUJOURDHUI)
         assert "Une belle mission" in avec
         sans = pages._page_offres([ligne_offre(2)], AUJOURDHUI)
-        assert "<td>—</td>" in sans
+        assert ">—</td>" in sans
 
     def test_echappement_des_donnees(self):
         html_ = pages._page_offres([ligne_offre(1, entreprise='<Acme & "Co">')], AUJOURDHUI)
@@ -150,6 +154,12 @@ class TestPageOffres:
         assert "data-theme" in html_
         assert "localStorage" in html_
 
+    def test_cellules_preparees_pour_le_mobile(self):
+        html_ = pages._page_offres([ligne_offre(1)], AUJOURDHUI)
+        # Chaque cellule porte un libellé réutilisé comme étiquette sur téléphone
+        assert html_.count("data-libelle") == 7
+        assert "tableau-offres" in html_
+
 
 class TestPageEntreprises:
     def test_site_lien_ou_tiret(self):
@@ -160,5 +170,6 @@ class TestPageEntreprises:
         html_ = pages._page_entreprises(entreprises)
         assert '<a href="https://acme.com/careers"' in html_
         assert "BETA" in html_
-        assert "<td>—</td>" in html_
+        assert ">—</td>" in html_
         assert "id='filtre'" in html_
+        assert "tableau-entreprises" in html_

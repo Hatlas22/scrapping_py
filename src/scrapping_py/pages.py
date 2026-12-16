@@ -104,13 +104,14 @@ def _tronquer(texte: str, limite: int = LONGUEUR_DESCRIPTION) -> str:
 
 def _cellule_description(description) -> str:
     """Cellule « Description » : aperçu tronqué, texte complet en info-bulle."""
+    attributs = 'class="description" data-libelle="Description"'
     if not description:
-        return "<td>—</td>"
+        return f"<td {attributs}>—</td>"
     complet = str(description)
     apercu = _tronquer(complet)
     if apercu == complet:
-        return f"<td>{_echap(complet)}</td>"
-    return f'<td class="description" title="{_echap(complet)}">{_echap(apercu)}</td>'
+        return f"<td {attributs}>{_echap(complet)}</td>"
+    return f'<td {attributs} title="{_echap(complet)}">{_echap(apercu)}</td>'
 
 
 def _cellule_liens(o) -> str:
@@ -123,7 +124,7 @@ def _cellule_liens(o) -> str:
         site = _lien(url, libelle)
         if site:
             liens.append(site)
-    return f'<td class="liens">{" ".join(liens)}</td>'
+    return f'<td class="liens" data-libelle="Liens">{" ".join(liens)}</td>'
 
 
 def _page(titre: str, corps: str, script: str = "") -> str:
@@ -173,11 +174,11 @@ def _page_offres(offres, aujourdhui: str) -> str:
         badge = ' <span class="badge">NOUVEAU</span>' if nouvelle else ""
         lignes.append(
             f"<tr{classe}>"
-            f"<td>{_echap(o['premiere_vue'])}{badge}</td>"
-            f"<td>{_echap(o['entreprise'])}</td>"
-            f"<td>{_echap(o['titre'])}</td>"
-            f"<td>{_echap(o['pays'])}</td>"
-            f"<td>{_echap(o['reference'])}</td>"
+            f"<td data-libelle='Date'>{_echap(o['premiere_vue'])}{badge}</td>"
+            f"<td data-libelle='Entreprise'>{_echap(o['entreprise'])}</td>"
+            f"<td data-libelle='Titre'>{_echap(o['titre'])}</td>"
+            f"<td data-libelle='Pays'>{_echap(o['pays'])}</td>"
+            f"<td class='cellule-ref' data-libelle='Réf.'>{_echap(o['reference'])}</td>"
             f"{_cellule_description(o['description'])}"
             f"{_cellule_liens(o)}"
             "</tr>"
@@ -187,7 +188,7 @@ def _page_offres(offres, aujourdhui: str) -> str:
         "<input id='filtre' placeholder='Filtrer (entreprise, titre, pays, description)…'>"
         f"<p class='resume'>{len(offres)} offres, dont "
         f"<strong>{nb_nouvelles}</strong> nouvelle(s).</p>"
-        "<div class='tableau-defilement'><table>"
+        "<div class='tableau-defilement'><table class='tableau-offres'>"
         "<thead><tr>"
         "<th>Première vue</th><th>Entreprise</th><th>Titre</th>"
         "<th>Pays</th><th>Réf.</th><th>Description</th><th>Liens</th>"
@@ -203,14 +204,15 @@ def _page_entreprises(entreprises) -> str:
     for e in entreprises:
         site = _lien(e["site_carriere"], e["site_carriere"]) or "—"
         lignes.append(
-            f"<tr><td>{_echap(e['nom'])}</td><td>{site}</td>"
-            f"<td>{e['nb_offres']}</td></tr>"
+            f"<tr><td data-libelle='Entreprise'>{_echap(e['nom'])}</td>"
+            f"<td data-libelle='Site'>{site}</td>"
+            f"<td data-libelle='Offres'>{e['nb_offres']}</td></tr>"
         )
 
     corps = (
         "<input id='filtre' placeholder='Filtrer une entreprise…'>"
         f"<p class='resume'>{len(entreprises)} entreprises référencées.</p>"
-        "<div class='tableau-defilement'><table>"
+        "<div class='tableau-defilement'><table class='tableau-entreprises'>"
         "<thead><tr>"
         "<th>Entreprise</th><th>Site carrières</th><th>Offres ouvertes</th>"
         "</tr></thead><tbody>"

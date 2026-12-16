@@ -86,7 +86,7 @@ body {
 }
 
 .container {
-  max-width: 1150px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 1.75rem 1.25rem 2.5rem;
 }
@@ -221,6 +221,30 @@ table {
   border-spacing: 0;
 }
 
+/* Layout fixe : sans lui, la description « une ligne » élargit le tableau au-
+   delà de la carte (max-width ignorée par les cellules). Avec, chaque colonne
+   a une largeur imposée et le tableau tient toujours dans son cadre. */
+.tableau-offres {
+  table-layout: fixed;
+}
+
+/* Répartition : date, entreprise, titre, pays, réf., description, liens */
+.tableau-offres th:nth-child(1) { width: 14%; }
+.tableau-offres th:nth-child(2) { width: 15%; }
+.tableau-offres th:nth-child(3) { width: 22%; }
+.tableau-offres th:nth-child(4) { width: 9%; }
+.tableau-offres th:nth-child(5) { width: 9%; }
+.tableau-offres th:nth-child(6) { width: 20%; }
+.tableau-offres th:nth-child(7) { width: 11%; }
+
+.tableau-entreprises {
+  table-layout: fixed;
+}
+
+.tableau-entreprises th:nth-child(1) { width: 35%; }
+.tableau-entreprises th:nth-child(2) { width: 50%; }
+.tableau-entreprises th:nth-child(3) { width: 15%; }
+
 th {
   position: sticky;
   top: 0;
@@ -240,6 +264,8 @@ td {
   padding: 0.6rem 0.8rem;
   vertical-align: top;
   border-bottom: 1px solid var(--bordure);
+  /* Les mots très longs (URL, références) se cassent plutôt que de déborder */
+  overflow-wrap: break-word;
 }
 
 tbody tr:last-child td {
@@ -273,18 +299,16 @@ tr.nouvelle:hover {
   vertical-align: middle;
 }
 
-/* Description : une seule ligne, écourtée ; le texte complet est en info-bulle */
+/* Description : une seule ligne, écourtée par la largeur de colonne imposée
+   ci-dessus ; le texte complet est en info-bulle */
 td.description {
-  max-width: 34ch;
-  min-width: 14ch;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: help;
 }
 
-td.liens {
-  white-space: nowrap;
+td.description[title] {
+  cursor: help;
 }
 
 td.liens a {
@@ -313,7 +337,10 @@ td.liens a + a {
   font-size: 0.85rem;
 }
 
-/* ===== Mobile =============================================================== */
+/* ===== Mobile ==============================================================
+   Sur téléphone, le tableau se transforme en cartes empilées : chaque ligne
+   devient une carte dont les cellules sont étiquetées (via data-libelle), et
+   les informations secondaires (référence, description) sont masquées. */
 
 @media (max-width: 680px) {
   .container {
@@ -324,19 +351,62 @@ td.liens a + a {
     padding: 0.9rem;
   }
 
-  th,
-  td {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.84rem;
+  .tableau-defilement {
+    max-height: none;
+    overflow: visible;
+    border: none;
   }
 
-  /* La référence reste visible sur l'offre elle-même : on gagne de la place */
-  th:nth-child(5),
-  td:nth-child(5) {
+  .tableau-defilement table,
+  .tableau-defilement tbody,
+  .tableau-defilement tr,
+  .tableau-defilement td {
+    display: block;
+    width: 100%;
+  }
+
+  .tableau-defilement thead {
     display: none;
   }
 
-  td.description {
-    max-width: 18ch;
+  .tableau-defilement tr {
+    margin-bottom: 0.7rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+  }
+
+  .tableau-defilement tr.nouvelle {
+    background: var(--nouveau-fond);
+  }
+
+  .tableau-defilement td {
+    display: flex;
+    gap: 0.6em;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.86rem;
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .tableau-defilement tr td:last-child {
+    border-bottom: none;
+  }
+
+  /* Étiquette construite à partir du libellé de la cellule (data-libelle) */
+  .tableau-defilement td::before {
+    content: attr(data-libelle);
+    flex: 0 0 6em;
+    padding-top: 0.15em;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+  }
+
+  /* Informations secondaires masquées sur téléphone */
+  .tableau-defilement td.cellule-ref,
+  .tableau-defilement td.description {
+    display: none;
   }
 }
